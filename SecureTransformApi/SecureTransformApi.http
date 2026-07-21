@@ -1,0 +1,65 @@
+@SecureTransformApi_HostAddress = https://localhost:7080
+@token = REPLACE_WITH_LOGIN_ACCESS_TOKEN
+
+### Health
+GET {{SecureTransformApi_HostAddress}}/health
+Accept: application/json
+
+### Login
+POST {{SecureTransformApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userId": "secure-api-user",
+  "password": "ReplaceWithYourPassword"
+}
+
+### Encrypt one value
+POST {{SecureTransformApi_HostAddress}}/api/secure-transform/encrypt
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "plainText": "Sensitive information"
+}
+
+### Decrypt one value
+POST {{SecureTransformApi_HostAddress}}/api/secure-transform/decrypt
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "encryptedText": "REPLACE_WITH_ENCRYPTED_TEXT"
+}
+
+### Encrypt a list
+POST {{SecureTransformApi_HostAddress}}/api/secure-transform/encrypt-list
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+[
+  {
+    "userId": "1001",
+    "plainText": "First sensitive value"
+  },
+  {
+    "userId": "1002",
+    "plainText": "Second sensitive value"
+  }
+]
+
+### Decrypt a list
+POST {{SecureTransformApi_HostAddress}}/api/secure-transform/decrypt-list
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+[
+  {
+    "userId": "1001",
+    "encryptedText": "REPLACE_WITH_FIRST_ENCRYPTED_TEXT"
+  },
+  {
+    "userId": "1002",
+    "encryptedText": "REPLACE_WITH_SECOND_ENCRYPTED_TEXT"
+  }
+]
