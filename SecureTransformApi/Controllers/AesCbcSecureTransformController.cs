@@ -8,7 +8,7 @@ namespace SecureTransformApi.Controllers
     
     [ApiController]
     [Authorize]
-    [Route("api/aescbc-secure-transform")]
+    [Route("api/transform")]
     public sealed class AesCbcSecureTransformController : ControllerBase
     {
         private const int MaximumBatchSize = 1000;

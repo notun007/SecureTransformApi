@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using SecureTransformApi.Contracts.Auth;
@@ -36,6 +37,15 @@ public sealed class AuthController : ControllerBase
                 Detail = "The supplied user ID or password is invalid."
             });
         }
+
+        #region Sample Password
+        //var hasher = new PasswordHasher<object>();
+
+        //string hash = hasher.HashPassword(
+        //    new object(), "ibanklegacy@2#$3@5!@"
+        //);
+        #endregion
+
 
         return Ok(response);
     }
