@@ -79,7 +79,7 @@ namespace SecureTransformApi.Controllers
 
             var result = items
                 .Select(item => new DecryptListItemResponse(
-                    item.UserId,
+                    item.Key,
                     _secureTransformService.Decrypt(item.EncryptedText)))
                 .ToArray();
 
