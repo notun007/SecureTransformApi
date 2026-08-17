@@ -35,7 +35,7 @@ namespace SecureTransformApi.Controllers
         [ProducesResponseType<DecryptTextResponse>(StatusCodes.Status200OK)]
         [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public ActionResult<DecryptTextResponse> Decrypt(DecryptTextRequest request)
+        private ActionResult<DecryptTextResponse> Decrypt(DecryptTextRequest request)
         {
 
             var plainText = _aesMacsecureTransformService.Decrypt(request.EncryptedText);
@@ -46,7 +46,7 @@ namespace SecureTransformApi.Controllers
         [ProducesResponseType<IReadOnlyList<EncryptListItemResponse>>(StatusCodes.Status200OK)]
         [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public ActionResult<IReadOnlyList<EncryptListItemResponse>> EncryptMany(
+        private ActionResult<IReadOnlyList<EncryptListItemResponse>> EncryptMany(
             [FromBody] IReadOnlyList<EncryptListItemRequest> items)
         {
             var validationError = ValidateBatch(items.Count);
@@ -68,7 +68,7 @@ namespace SecureTransformApi.Controllers
         [ProducesResponseType<IReadOnlyList<DecryptListItemResponse>>(StatusCodes.Status200OK)]
         [ProducesResponseType<ProblemDetails>(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public ActionResult<IReadOnlyList<DecryptListItemResponse>> DecrypMany(
+        private ActionResult<IReadOnlyList<DecryptListItemResponse>> DecrypMany(
             [FromBody] IReadOnlyList<DecryptListItemRequest> items)
         {
             var validationError = ValidateBatch(items.Count);
