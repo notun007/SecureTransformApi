@@ -39,11 +39,12 @@ public sealed class AuthController : ControllerBase
         }
 
         #region Sample Password
-        //var hasher = new PasswordHasher<object>();
+        var hasher = new PasswordHasher<object>();
 
-        //string hash = hasher.HashPassword(
-        //    new object(), "ibanklegacy@2#$3@5!@"
-        //);
+        string hash = hasher.HashPassword(
+            new object(), "!^$76leg*&^%43@56#$#$%"
+        //new object(), "ibanklegacy@2#$3@5!@"
+        );
         #endregion
 
 
